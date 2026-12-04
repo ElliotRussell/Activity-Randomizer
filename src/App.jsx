@@ -3,7 +3,11 @@ import "./App.css";
 
 function App() {
   const listText = useRef();
-  const [chosen, setChosen] = useState();
+
+  const [activeIndex, setActiveIndex] = useState(null);
+  const [winner, setWinner] = useState(null);
+  const [spinning, setSpinning] = useState(false);
+  const timeoutRef = useRef(null);
 
   const [list, setList] = useState(() => {
     try {
@@ -33,14 +37,41 @@ function App() {
     localStorage.removeItem("list");
   };
 
-  const chooseRandom = () => {
-    setChosen();
-    //get lenght
-    //choose random from lenght
-    const randomindex = Math.floor(Math.random() * list.length);
-    //set class of chosen index
-    setChosen(randomindex);
-  };
+  useEffect(() => () => clearTimeout(timeoutRef.current), []);
+
+  function chooseRandom() {
+    if (spinning) return;
+
+    const n = list.length;
+    const start = activeIndex ?? 0;
+    const winnerIndex = Math.floor(Math.random() * n);
+    const laps = 5 + Math.floor(Math.random() * 4); // full passes before stopping
+
+    // Guarantees (start + totalSteps) % n === winnerIndex
+    const totalSteps = laps * n + ((winnerIndex - start + n) % n);
+
+    let step = 0;
+    setSpinning(true);
+    setWinner(null);
+
+    function tick() {
+      step++;
+      setActiveIndex((start + step) % n);
+
+      if (step >= totalSteps) {
+        setSpinning(false);
+        setWinner(winnerIndex);
+        return;
+      }
+
+      // Ease-out: fast at first, much slower at the end
+      const progress = step / totalSteps; // 0 → 1
+      const delay = 50 + 400 * progress ** 5; // 50ms → 450ms
+      timeoutRef.current = setTimeout(tick, delay);
+    }
+
+    timeoutRef.current = setTimeout(tick, 50);
+  }
 
   return (
     <>
@@ -67,7 +98,7 @@ function App() {
         <div className="middle">
           {list.map((item, index) => (
             <div
-              className={`list-item ${index === chosen ? "list-item-selected" : ""}`}
+              className={`list-item ${index === activeIndex ? "list-item-selected" : ""} ${index === winner ? "list-item-winner" : ""}`}
               key={`item${index}`}
             >
               {item}

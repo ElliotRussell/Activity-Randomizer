@@ -16,6 +16,7 @@ body {
   --less-dark-text-color: #5b5b63;
   --light-text-color: #ffffff;
   --border-color: #cfc8bc;
+  --winner-color: linear-gradient(#c96232, #9e451b);
 }
 
 .main-page {
@@ -94,11 +95,21 @@ body {
   padding: 0.75rem 0 0.75rem 1rem;
   border-radius: 0.5rem;
   border: 0.5px solid #cfc8bc;
+  transition:
+    background-color 0.03s,
+    transform 0.03s;
 }
 
 .list-item-selected {
   background: var(--accent-color);
   color: var(--light-text-color);
+}
+
+.list-item-winner {
+  background: var(--winner-color);
+  transition:
+    background-color 0.3s,
+    transform 0.3s;
 }
 
 .bottom {
