@@ -5,22 +5,28 @@ import "./App.css";
 function App() {
   return (
     <>
-      <div>
-        <div>
-          <div>Activitys</div>
-          <div>Items on list</div>
+      <div className="main-page">
+        <div className="top">
+          <div className="page-header">Activities</div>
+          <div className="items-list-count">Items on list</div>
           <div>
-            <div>Add item by typing</div>
-            <div>button to add</div>
+            <div className="add-item-bar">
+              <input
+                className="add-item-input"
+                type="text"
+                placeholder="Add item"
+              ></input>
+              <button className="add-item-button">+</button>
+            </div>
           </div>
         </div>
-        <div>
-          <div>List</div>
-          <div>Item</div>
-          <div>Template</div>
+        <div className="middle">
+          <div className="list-item">List</div>
+          <div className="list-item list-item-selected">Item</div>
+          <div className="list-item">Template</div>
         </div>
-        <div>
-          <div>Button</div>
+        <div className="bottom">
+          <button className="choose-button">Pick</button>
         </div>
       </div>
     </>
