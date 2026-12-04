@@ -3,6 +3,7 @@ import "./App.css";
 
 function App() {
   const listText = useRef();
+  const [chosen, setChosen] = useState();
 
   const [list, setList] = useState(() => {
     try {
@@ -32,6 +33,15 @@ function App() {
     localStorage.removeItem("list");
   };
 
+  const chooseRandom = () => {
+    setChosen();
+    //get lenght
+    //choose random from lenght
+    const randomindex = Math.floor(Math.random() * list.length);
+    //set class of chosen index
+    setChosen(randomindex);
+  };
+
   return (
     <>
       <div className="main-page">
@@ -56,14 +66,19 @@ function App() {
         </div>
         <div className="middle">
           {list.map((item, index) => (
-            <div className="list-item" key={`item${index}`}>
+            <div
+              className={`list-item ${index === chosen ? "list-item-selected" : ""}`}
+              key={`item${index}`}
+            >
               {item}
             </div>
           ))}
           {list.length === 0 && <div>Nothing on list</div>}
         </div>
         <div className="bottom">
-          <button className="choose-button">Pick</button>
+          <button className="choose-button" onClick={chooseRandom}>
+            Pick
+          </button>
         </div>
       </div>
     </>
