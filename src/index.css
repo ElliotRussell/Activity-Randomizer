@@ -4,6 +4,14 @@ body {
   overflow: hidden;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
   background-color: var(--background-color);
   color: black;
@@ -34,7 +42,7 @@ body {
 
 .top {
   position: absolute;
-  top: 7rem;
+  top: 4rem;
 }
 
 .page-header {
