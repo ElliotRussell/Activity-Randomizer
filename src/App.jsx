@@ -32,9 +32,9 @@ function App() {
     listText.current.value = "";
   };
 
-  const clearItems = () => {
-    setList([]);
-    localStorage.removeItem("list");
+  const clearItems = (index) => {
+    const updated = list.toSpliced(index, 1);
+    setList(updated);
   };
 
   useEffect(() => () => clearTimeout(timeoutRef.current), []);
@@ -77,9 +77,7 @@ function App() {
     <>
       <div className="main-page">
         <div className="top">
-          <div className="page-header" onClick={clearItems}>
-            Activities
-          </div>
+          <div className="page-header">Activities</div>
           <div className="items-list-count">{`Items on list: ${list.length}`}</div>
           <div>
             <div className="add-item-bar">
@@ -101,7 +99,10 @@ function App() {
               className={`list-item ${index === activeIndex ? "list-item-selected" : ""} ${index === winner ? "list-item-winner" : ""}`}
               key={`item${index}`}
             >
-              {item}
+              <div>{item}</div>
+              <div className="delete-button" onClick={() => clearItems(index)}>
+                X
+              </div>
             </div>
           ))}
           {list.length === 0 && <div>Nothing on list</div>}

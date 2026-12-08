@@ -70,7 +70,7 @@ body {
   border: none;
   background: var(--light-background-color);
   width: 15rem;
-  border: 1px solid #cfc8bc;
+  border: 1px solid var(--border-color);
 }
 
 .add-item-button {
@@ -96,6 +96,7 @@ body {
 }
 
 .list-item {
+  display: flex;
   width: 15rem;
   background: var(--light-background-color);
   font-size: larger;
@@ -118,6 +119,19 @@ body {
   transition:
     background-color 0.3s,
     transform 0.3s;
+}
+
+.delete-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 1.5rem;
+  width: 1.5rem;
+  margin-left: auto;
+  margin-right: 1rem;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  background: rgb(250, 250, 250);
+  border-radius: 0.3rem;
 }
 
 .bottom {
