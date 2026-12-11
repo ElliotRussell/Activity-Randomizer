@@ -38,12 +38,12 @@ body {
   align-items: center;
   justify-content: center;
 
-  gap: 10rem;
+  gap: 3rem;
 }
 
 .top {
-  position: absolute;
-  top: 4rem;
+  flex: 0 0;
+  margin-top: 3rem;
 }
 
 .page-header {
@@ -87,12 +87,11 @@ body {
 }
 
 .middle {
-  overflow: scroll;
-  height: 28rem;
-  position: relative;
-  top: 2rem;
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 12rem;
+  overflow: scroll;
   gap: 1rem;
 }
 
@@ -136,8 +135,8 @@ body {
 }
 
 .bottom {
-  position: absolute;
-  bottom: 2rem;
+  flex: 0 0;
+  margin-bottom: 3rem;
 }
 
 .choose-button {
