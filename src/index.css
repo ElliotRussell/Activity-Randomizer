@@ -29,6 +29,7 @@ body {
 
 .main-page {
   height: 100vh;
+  height: 100dvh;
   width: 100vw;
   overflow: -moz-hidden-unscrollable;
 
@@ -89,7 +90,7 @@ body {
   overflow: scroll;
   height: 28rem;
   position: relative;
-  top: 5rem;
+  top: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
